@@ -3,7 +3,14 @@ import process from "node:process";
 import express from "express";
 import cors from "cors";
 import "./db.js";
+import { requireAuth } from "./middleware/auth.js";
 import authRouter from "./routes/auth.js";
+import coursesRouter from "./routes/courses.js";
+import assessmentsRouter from "./routes/assessments.js";
+import gpaRouter from "./routes/gpa.js";
+import deadlinesRouter from "./routes/deadlines.js";
+import studySessionsRouter from "./routes/studySessions.js";
+import statsRouter from "./routes/stats.js";
 
 const PORT = Number(process.env.PORT) || 3000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
@@ -25,6 +32,12 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/courses", requireAuth, coursesRouter);
+app.use("/api/assessments", requireAuth, assessmentsRouter);
+app.use("/api/gpa", requireAuth, gpaRouter);
+app.use("/api/deadlines", requireAuth, deadlinesRouter);
+app.use("/api/study-sessions", requireAuth, studySessionsRouter);
+app.use("/api/stats", requireAuth, statsRouter);
 
 app.use("/api", (req, res) => {
   res.status(404).json({ error: "Not found" });

@@ -5,11 +5,12 @@ export const ASSESSMENT_TYPES = [
   "project",
   "final",
 ];
+export const ASSESSMENT_STATUSES = ["pending", "submitted", "graded"];
 const OPEN_STATUSES = ["pending", "submitted"];
 
 const isNumber = (value) => typeof value === "number" && Number.isFinite(value);
 
-function isRealDate(value) {
+export function isRealDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
@@ -77,4 +78,22 @@ export function parseAssessment(body) {
     errors,
     value: { title, type, weightPercent, maxScore, score, dueDate, status },
   };
+}
+
+export function parseStudySession(body) {
+  const input = body ?? {};
+  const errors = {};
+  const { courseId, date, minutes } = input;
+
+  if (!Number.isInteger(courseId) || courseId < 1) {
+    errors.courseId = "Choose a course";
+  }
+  if (!isRealDate(date)) {
+    errors.date = "Date must be a valid date (YYYY-MM-DD)";
+  }
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) {
+    errors.minutes = "Minutes must be a whole number from 1 to 1440";
+  }
+
+  return { errors, value: { courseId, date, minutes } };
 }
