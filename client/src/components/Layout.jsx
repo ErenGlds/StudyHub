@@ -1,7 +1,18 @@
 import { useEffect } from "react";
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import NavBar from "./NavBar.jsx";
+
+const TITLES = {
+  "": "Home",
+  login: "Login",
+  register: "Register",
+  dashboard: "Dashboard",
+  courses: "Courses",
+  calendar: "Calendar",
+  gpa: "GPA",
+  "study-log": "Study log",
+};
 
 function preferredTheme() {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches
@@ -11,10 +22,16 @@ function preferredTheme() {
 
 export default function Layout() {
   const [theme, setTheme] = useLocalStorage("studyhub.theme", preferredTheme);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const key = pathname.split("/")[1] ?? "";
+    document.title = `${TITLES[key] ?? "Page not found"} | StudyHub`;
+  }, [pathname]);
 
   return (
     <div className="layout">
