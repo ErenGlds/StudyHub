@@ -1,0 +1,80 @@
+.calendar-scroll {
+  overflow-x: auto;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(110px, 1fr));
+  min-width: 770px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.calendar-head,
+.calendar-cell {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.35rem;
+}
+
+.calendar-head {
+  background: var(--surface);
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendar-cell {
+  min-height: 92px;
+  background: var(--surface);
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+
+.calendar-cell.empty {
+  background: var(--bg);
+}
+
+.calendar-cell.today {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.calendar-day {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chip {
+  display: block;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--notice-bg);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chip-graded {
+  background: var(--success-bg);
+}
+
+.chip-submitted {
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.month-nav h2 {
+  margin: 0 0.5rem;
+}

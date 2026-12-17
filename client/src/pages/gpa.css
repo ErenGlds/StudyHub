@@ -1,0 +1,13 @@
+.gpa-stack {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.delta-up {
+  color: var(--success);
+}
+
+.delta-down {
+  color: var(--danger);
+}

@@ -2,9 +2,11 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import { AuthProvider } from "./auth/AuthProvider.jsx";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import CalendarPage from "./pages/CalendarPage.jsx";
 import CourseDetailPage from "./pages/CourseDetailPage.jsx";
 import CoursesPage from "./pages/CoursesPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
+import GpaPage from "./pages/GpaPage.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
@@ -23,6 +25,8 @@ export default function App() {
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="courses" element={<CoursesPage />} />
               <Route path="courses/:id" element={<CourseDetailPage />} />
+              <Route path="calendar" element={<CalendarPage />} />
+              <Route path="gpa" element={<GpaPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
