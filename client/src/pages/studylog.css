@@ -1,0 +1,11 @@
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 1rem;
+}
+
+.week-nav h2 {
+  margin: 0 0.5rem;
+}

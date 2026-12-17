@@ -11,6 +11,7 @@ import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import StudyLogPage from "./pages/StudyLogPage.jsx";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
               <Route path="courses/:id" element={<CourseDetailPage />} />
               <Route path="calendar" element={<CalendarPage />} />
               <Route path="gpa" element={<GpaPage />} />
+              <Route path="study-log" element={<StudyLogPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
