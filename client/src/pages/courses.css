@@ -1,0 +1,56 @@
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin: 1rem 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.course-card {
+  display: grid;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.course-card:hover {
+  border-color: var(--primary);
+}
+
+.course-grade {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summary-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 1rem 0;
+}
+
+.big-number {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.needed-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary);
+}
